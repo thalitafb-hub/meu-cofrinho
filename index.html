@@ -194,7 +194,7 @@ const WEAR={
  c:['cabeça',{'laço':hat('M112 48C92 28 86 62 112 52C136 68 138 30 112 48Z','#d9667f',dots('112,50',6,'#b4526f')),'festa':hat('M126 46L150 2L164 54Q144 46 126 46Z','#b9a2dd',dots('150,3',6,'#f8d98c')+dots('141,34 154,40 148,20',3,'#fff')),'coroa':hat('M122 46L120 14L135 29L145 8L154 30L170 20L162 52Q142 40 122 46Z','#f4c95d',dots('145,36',4,'#d9667f')),'natal':hat('M118 48Q126 12 160 14Q178 18 182 46Q168 30 162 54Z','#c23b50',line('M118 48Q140 40 162 54','#fffaf3',10)+dots('182,48',8,'#fffaf3')),'boina':hat('M112 48C104 20 176 16 174 56Q144 38 112 48Z','#9d3d5c',dots('144,24',4,'#9d3d5c')),'flor':dots('108,35 121,44 116,59 100,59 95,44',10,'#fff6ea')+dots('108,49',8,'#f4c95d')}]};
 const P2=(d,c)=>`<path d="${d}" fill="${c}"/>`,stripes=c=>line('M20 122Q90 152 190 124M20 138Q90 166 190 142',c,5);
 Object.assign(WEAR.c[1],{
- 'tiara':line('M112 50Q138 26 166 50','#b4526f',5)+dots('124,40 139,36 154,40',5,'#fffaf3'),
+ 'tiara':hat('M119 41L124 27L134 37L146 17L153 40L167 34L167 58Q146 38 119 41Z','#f7dc8b',dots('124,26 146,16 168,33',3.5,'#fffaf3')+dots('145,33',4.5,'#d9667f')),
  'cartola':hat('M122 46L126 8H160L164 46Z','#3b2430',line('M124 38H162','#c4506b',7)+line('M108 48H178','#3b2430',7)),
  'coelho':hat('M124 48C104 0 130-6 138 46ZM144 46C152-6 180 2 160 50Z','#fff6ea',line('M126 30L121 12M157 30L164 14','#f0a8b8',5)),
  'palha':hat('M118 46Q122 14 142 14T166 46Z','#e9c887',line('M108 48Q142 40 178 50','#d9ad62',8)+line('M122 37Q142 31 163 39','#c4506b',6)),
@@ -210,7 +210,7 @@ Object.assign(WEAR.b[1],{
  'xadrez':cloth('#c4506b',stripes('#fbe7b8')+line('M55 110V170M85 115V170M115 120V170M145 120V170','#fbe7b888',5)),
  'tutu':P2('M30 122Q100 156 180 122L192 146Q180 138 170 156Q158 142 146 164Q132 148 118 168Q104 150 90 167Q76 148 62 164Q52 142 38 154Q34 138 18 146Z','#f6b8c6cc'),
  'gravata':hat('M140 136L118 126V150ZM140 136L162 124V148Z','#9d3d5c',dots('140,136',6,'#6f213d')),
- 'medalha':line('M94 134L112 150L128 135','#3f5a85',5)+dots('112,152',11,'#f4c95d'),
+ 'medalha':line('M37 114Q66 141 114 142Q152 141 178 123','#3f5a85',7)+dots('116,150',13,'#f4c95d')+dots('116,150',7,'#fbe3a0'),
  'capa':P2('M58 62Q10 100 8 158Q40 142 62 156Q80 100 96 58Q76 56 58 62Z','#c23b50')});
 // óculos desenhados retos e girados junto com os olhos
 const specs=x=>`<g transform="translate(144.500 95) rotate(-15)">${x}</g>`,arm=c=>line('M-9-3Q0-8 9-3M-37-2L-46-7',c,2.5);
@@ -233,7 +233,7 @@ const NECK='M30 104Q66 140 122 137Q162 135 186 108',fit=x=>`<g clip-path="url(#b
 WEAR.b[1].cachecol=fit(line(NECK,'#c4506b',12)+line('M112 137L107 158','#c4506b',12));
 WEAR.b[1]['pérolas']=fit(['#b4526f88','#fffaf3'].map((c,i)=>line(NECK,c,i?7:9).replace('/>',' stroke-dasharray="0 10"/>')).join(''));
 WEAR.b[1].marinheiro=cloth('#fffaf3',stripes('#3f5a85')+line('M20 101Q60 141 120 135Q160 133 195 117','#3f5a85',7));
-WEAR.b[1].medalha=line('M98 130L113 143L129 131','#3f5a85',5)+dots('113,143',9,'#f4c95d');
+// medalha definida acima, em formato de coleira abaixo do focinho
 WEAR.b[1].capa=fit(line(NECK,'#a82d42',8))+dots('122,137',7,'#f4c95d');
 WEAR.c[1].fones=line('M113 66C104 16 170 10 171 58','#6f213d',6)+dots('113,68 170,59',10,'#d9667f');
 WEAR.c[1].cartola=WEAR.c[1].cartola.replace(/^<g[^>]*>|<\/g>$/g,'');
@@ -324,6 +324,21 @@ const daySheet=day=>{const t=S.tx.filter(x=>x.date==day),tot=v=>money(sum(t.filt
 const loginForm=()=>`<form id="login" class="row card"><input name="email" type="email" placeholder="e-mail" aria-label="e-mail" autocomplete="email" required><input name="pw" type="password" placeholder="senha" aria-label="senha" minlength="6" required><button type="button" id="eye" aria-pressed="false">mostrar senha</button><button class="main" value="in">entrar</button><button value="new" style="flex:1">criar conta</button><button type="button" id="forgot" style="flex:1">esqueci minha senha</button><button type="button" id="guest" style="flex:1 1 100%">entrar sem conta</button><p id="aviso" role="status" style="flex-basis:100%;margin:0"></p></form>`;
 const say=t=>{const p=$('#aviso');if(p)p.textContent=t};
 const OFF='O login ainda não está ligado. Por enquanto tudo fica salvo só neste aparelho.';
+let actx;
+const audio=()=>{actx=actx||new (window.AudioContext||window.webkitAudioContext)();actx.resume();return actx};
+function tone(f,at,dur,vol,type){const o=actx.createOscillator(),g=actx.createGain(),t=actx.currentTime+at;
+ o.type=type||'sine';o.frequency.value=f;g.gain.setValueAtTime(vol,t);g.gain.exponentialRampToValueAtTime(.001,t+dur);o.connect(g).connect(actx.destination);o.start(t);o.stop(t+dur)}
+function coinSound(){try{audio();for(let c=0;c<7;c++){const t=.55+c*.13;tone(1975,t,.12,.09,'triangle');tone(2960+c*40,t+.04,.22,.06)}}catch(e){}}
+function breakSound(){try{audio();
+ const n=actx.sampleRate*.45,buf=actx.createBuffer(1,n,actx.sampleRate),d=buf.getChannelData(0);for(let i=0;i<n;i++)d[i]=(Math.random()*2-1)*Math.pow(1-i/n,3);
+ const src=actx.createBufferSource(),hp=actx.createBiquadFilter(),g=actx.createGain();src.buffer=buf;hp.type='highpass';hp.frequency.value=900;g.gain.value=.35;src.connect(hp).connect(g).connect(actx.destination);src.start(actx.currentTime+.38);
+ tone(130,.36,.25,.3,'triangle');for(let c=0;c<14;c++)tone(1800+Math.random()*2200,.55+c*.07+Math.random()*.04,.18,.06,'triangle')}catch(e){}}
+function chime(){try{
+ actx=actx||new (window.AudioContext||window.webkitAudioContext)();actx.resume();
+ [1568,2093,2637,3136,2794,3951].forEach((f,i)=>{const o=actx.createOscillator(),g=actx.createGain(),t=actx.currentTime+i*.07;
+  o.frequency.value=f;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.08,t+.01);g.gain.exponentialRampToValueAtTime(.001,t+.45);
+  o.connect(g).connect(actx.destination);o.start(t);o.stop(t+.5)});
+}catch(e){}}
 function render(){
  if(S.look)try{localStorage.setItem(LOOK,JSON.stringify(S.look))}catch(e){}
  // limpa o exemplo antigo, só se nada foi usado
@@ -380,11 +395,11 @@ document.addEventListener('click',e=>{
  if(d.cal){calOff=+d.cal?calOff+Number(d.cal):0;render()}
  if(d.day){sheet={day:d.day};render()}
  if(d.who){who=+d.who;render()}
- if(d.wear){const[k,n]=d.wear.split(':'),j=S.jars[who],l={...(j?j.look:myLook()),[k]:n};if(j)j.look=l;else S.look=l;just=n?k+':'+n:'';save();render();just=''}
+ if(d.wear){const[k,n]=d.wear.split(':'),j=S.jars[who],l={...(j?j.look:myLook()),[k]:n};if(j)j.look=l;else S.look=l;just=n?k+':'+n:'';if(just)chime();save();render();just=''}
  if(d.del){who=-1;edit=null;tedit=null;if(!b.dataset.sure){b.dataset.sure=1;b.textContent='apagar?';return}const[k,i]=d.del.split(':');S[k].splice(i,1);save();render()}
  if(d.break){const j=S.jars[d.break];if(!j.saved)return b.textContent='o porquinho está vazio';
   if(!d.sure){d.sure=1;return b.textContent=`quebrar e tirar ${money(j.saved)}?`}
-  busy=true;const el=$('#j'+d.break),got=j.saved;el.insertAdjacentHTML('beforeend',hammer);
+  busy=true;const el=$('#j'+d.break),got=j.saved;el.insertAdjacentHTML('beforeend',hammer);breakSound();
   setTimeout(()=>{el.classList.add('breaking');coins(el,18,true);for(let c=0;c<14;c++){const s=document.createElement('i');s.className='shard burst';s.style.setProperty('--x',(Math.random()*300-150)+'px');s.style.setProperty('--y',(Math.random()*140-40)+'px');el.append(s)}},350);
   setTimeout(()=>{j.saved=0;save();busy=false;render();view.insertAdjacentHTML('afterbegin',`<div class="card hero">${money(got)} voltaram para o seu saldo livre.</div>`);scrollTo(0,0)},2300)}
  if(d.flip){pending[d.flip].in=!pending[d.flip].in;render()}
@@ -431,7 +446,7 @@ document.addEventListener('submit',e=>{
  if(f.classList.contains('dep')){
   const i=f.dataset.i,j=S.jars[i],add=Number(e.submitter?.value||1),q=Math.abs(num(v.v));
   j.saved=Math.max(0,j.saved+add*q);save();
-  if(add>0&&q){busy=true;const el=$('#j'+i);el.scrollIntoView({block:'center',behavior:'smooth'});el.classList.add('wiggle');coins(el,7);setTimeout(()=>{busy=false;render()},1900);return}
+  if(add>0&&q){busy=true;const el=$('#j'+i);el.scrollIntoView({block:'center',behavior:'smooth'});el.classList.add('wiggle');coins(el,7);coinSound();setTimeout(()=>{busy=false;render()},1900);return}
  }
  save();render();
 });
@@ -450,6 +465,8 @@ if(CFG&&typeof firebase=='undefined'){
   const r=firebase.firestore().doc('financas/'+u.uid);
   stop=r.onSnapshot(d=>{
    if(!d.exists&&d.metadata.fromCache)return;
+   // eco do que acabamos de salvar: não redesenha, para não cortar as animações
+   if(d.exists&&ref&&view.dataset.tab&&view.dataset.tab!='login'&&!apelido&&d.data().data==JSON.stringify(S))return;
    try{localStorage.setItem(KEY+'-uid',u.uid)}catch(e){}ref=r;
    if(d.exists){S=JSON.parse(d.data().data);try{localStorage.setItem(KEY,d.data().data)}catch(e){}}else save();
    if(apelido){if(S.name!=apelido){S.name=apelido;save()}apelido=''}
