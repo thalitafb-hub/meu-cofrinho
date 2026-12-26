@@ -138,14 +138,37 @@ input[type=checkbox]{width:24px;height:24px;flex:none;padding:0;box-shadow:none;
 .closet .rail button.on{background:var(--lil);border-color:var(--main)}
 .cabide{position:relative;width:64px;height:26px}.peca{width:74px;height:52px;margin-top:-4px;overflow:hidden;filter:drop-shadow(0 0 1px #8d3551)}
 .rail i{position:absolute;right:4px;top:12px;width:22px;height:22px;border-radius:50%;background:var(--main);color:var(--card);font:700 12px/22px system-ui}
+.closet .rail button:active{transform:none}.rail .just .cabide,.rail .just .peca{animation:swing .7s;transform-origin:50% 0}
+@keyframes swing{25%{transform:rotate(13deg)}55%{transform:rotate(-9deg)}80%{transform:rotate(4deg)}}
+.mirror{position:relative}.spark{position:absolute;color:#e5a82f;font-size:26px;pointer-events:none;opacity:0;animation:spark 1s ease-out}
+@keyframes spark{40%{opacity:1;transform:scale(1.3) rotate(40deg)}100%{transform:translateY(-18px) scale(.4) rotate(90deg)}}
+.spark:nth-of-type(1){left:14%;top:30%}.spark:nth-of-type(2){left:27%;top:12%;animation-delay:.12s}.spark:nth-of-type(3){left:46%;top:5%;animation-delay:.25s}.spark:nth-of-type(4){left:68%;top:11%;animation-delay:.05s}.spark:nth-of-type(5){left:82%;top:32%;animation-delay:.2s}.spark:nth-of-type(6){left:20%;top:66%;animation-delay:.3s}.spark:nth-of-type(7){left:76%;top:68%;animation-delay:.15s}.spark:nth-of-type(8){left:10%;top:50%;animation-delay:.38s}.spark:nth-of-type(9){left:86%;top:53%;animation-delay:.33s}
+.card.hero,.hero{background:linear-gradient(135deg,#9d3d5c,#5f1a33);color:#fff}.hero small,.hero h2,.hero .big{color:#fff}
+@media(min-width:760px){body{padding-left:260px}nav{left:0;top:0;bottom:0;width:236px;border-radius:0 30px 30px 0;padding:18px 14px;gap:8px;justify-content:center}
+nav button{flex:1;max-height:84px;font-size:19px;gap:14px;padding:10px 18px;border-radius:20px}nav button svg.i{width:36px;height:36px}.closet .rail button{font-size:16px}.peca{width:100px;height:68px}.fab{right:24px}}
+
+/* ajustes: banners maiores, menos vazio, barra flutuante */
+.awning .label h1{font-size:44px}
+.awning .label small{font-size:16px}
+@media(min-width:760px){
+body{padding-left:272px;padding-right:24px}
+main{max-width:1500px}
+nav{left:16px;top:16px;bottom:16px;width:232px;border-radius:30px;box-shadow:0 14px 40px #6b2a3f33}
+.awning{margin:0 0 18px}
+.awning .label h1{font-size:64px}
+.awning .label small{font-size:19px}
+}
+.calnav{display:flex;justify-content:flex-end;gap:6px;margin-bottom:8px}
+.calnav button{padding:4px 14px;font-size:16px}
+.awning .bow{top:34px;bottom:auto}
 </style></head><body><main>
-<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><radialGradient id="so" cx=".35" cy=".3" r=".8"><stop stop-color="#fff6d8"/><stop offset=".55" stop-color="#f8d98c"/><stop offset="1" stop-color="#eab458"/></radialGradient><radialGradient id="hi"><stop stop-color="#fff" stop-opacity="0.95"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient><radialGradient id="sd"><stop stop-color="#b9546f" stop-opacity="0.55"/><stop offset="1" stop-color="#b9546f" stop-opacity="0"/></radialGradient><radialGradient id="bl"><stop stop-color="#e8647f" stop-opacity="0.6"/><stop offset="1" stop-color="#e8647f" stop-opacity="0"/></radialGradient><radialGradient id="wg" cx=".9" cy=".6" r="1"><stop stop-color="#e9dcd8"/><stop offset=".45" stop-color="#fff"/><stop offset="1" stop-color="#f7efec"/></radialGradient><radialGradient id="pk" cx=".36" cy=".28" r=".85"><stop stop-color="#ffe9e9"/><stop offset=".5" stop-color="#f3b9c1"/><stop offset="1" stop-color="#cf7890"/></radialGradient><linearGradient id="gl" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#f6cdd3"/><stop offset="1" stop-color="#d98a9c"/></linearGradient><radialGradient id="gb" cx=".35" cy=".3" r=".8"><stop stop-color="#fffdf9"/><stop offset="1" stop-color="#ecd3c4"/></radialGradient><linearGradient id="gp" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fbdde0"/><stop offset="1" stop-color="#dc8ea0"/></linearGradient><linearGradient id="gc" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fffaf0"/><stop offset="1" stop-color="#ecd2ae"/></linearGradient><linearGradient id="gg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#e9b7ae"/><stop offset="1" stop-color="#b86a72"/></linearGradient><linearGradient id="er" gradientUnits="userSpaceOnUse" x1="94" y1="52" x2="118" y2="83"><stop stop-color="#dc8fa0"/><stop offset=".5" stop-color="#e59fad" stop-opacity=".85"/><stop offset="1" stop-color="#eeb0bb" stop-opacity="0"/></linearGradient><linearGradient id="ei" gradientUnits="userSpaceOnUse" x1="97" y1="56" x2="114" y2="78"><stop stop-color="#b8647a"/><stop offset=".55" stop-color="#c4728a" stop-opacity=".8"/><stop offset="1" stop-color="#d98a9c" stop-opacity="0"/></linearGradient><clipPath id="bc"><path d="M30 96C30 58 62 35 104 35C150 35 183 68 183 103C183 135 154 152 108 152C62 152 30 132 30 96Z"/></clipPath></defs></svg><div class="head"></div><div id="view"></div><nav></nav><div id="sheet"></div>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><radialGradient id="so" cx=".35" cy=".3" r=".8"><stop stop-color="#fff6d8"/><stop offset=".55" stop-color="#f8d98c"/><stop offset="1" stop-color="#eab458"/></radialGradient><radialGradient id="hi"><stop stop-color="#fff" stop-opacity="0.95"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient><radialGradient id="sd"><stop stop-color="#b9546f" stop-opacity="0.55"/><stop offset="1" stop-color="#b9546f" stop-opacity="0"/></radialGradient><radialGradient id="bl"><stop stop-color="#e8647f" stop-opacity="0.6"/><stop offset="1" stop-color="#e8647f" stop-opacity="0"/></radialGradient><radialGradient id="wg" cx=".9" cy=".6" r="1"><stop stop-color="#e9dcd8"/><stop offset=".45" stop-color="#fff"/><stop offset="1" stop-color="#f7efec"/></radialGradient><radialGradient id="pk" cx=".36" cy=".28" r=".85"><stop stop-color="#ffe9e9"/><stop offset=".5" stop-color="#f3b9c1"/><stop offset="1" stop-color="#cf7890"/></radialGradient><linearGradient id="gl" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#f6cdd3"/><stop offset="1" stop-color="#d98a9c"/></linearGradient><radialGradient id="gb" cx=".35" cy=".3" r=".8"><stop stop-color="#fffdf9"/><stop offset="1" stop-color="#ecd3c4"/></radialGradient><linearGradient id="gp" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fbdde0"/><stop offset="1" stop-color="#dc8ea0"/></linearGradient><linearGradient id="gc" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fffaf0"/><stop offset="1" stop-color="#ecd2ae"/></linearGradient><linearGradient id="gg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#e9b7ae"/><stop offset="1" stop-color="#b86a72"/></linearGradient><linearGradient id="er" gradientUnits="userSpaceOnUse" x1="94" y1="52" x2="118" y2="83"><stop stop-color="#dc8fa0"/><stop offset=".5" stop-color="#e59fad" stop-opacity=".85"/><stop offset="1" stop-color="#eeb0bb" stop-opacity="0"/></linearGradient><linearGradient id="ei" gradientUnits="userSpaceOnUse" x1="97" y1="56" x2="114" y2="78"><stop stop-color="#b8647a"/><stop offset=".55" stop-color="#c4728a" stop-opacity=".8"/><stop offset="1" stop-color="#d98a9c" stop-opacity="0"/></linearGradient><clipPath id="bc"><path d="M30 96C30 58 62 35 104 35C150 35 183 68 183 103C183 135 154 152 108 152C62 152 30 132 30 96Z"/></clipPath><clipPath id="corte"><path d="M20 100Q60 140 120 134Q160 132 195 116V170H20Z"/></clipPath></defs></svg><div class="head"></div><div id="view"></div><nav></nav><div id="sheet"></div>
 </main><script>
 const KEY='fin-v1',$=s=>document.querySelector(s),view=$('#view');
 const CATS=['Alimentação','Transporte','Lazer','Roupas','Maquiagem','Assinaturas','Dízimo','Outros'];
 let S={banks:{},tx:[],subs:[],jars:[],rem:[],todo:[],salary:0,tithe:10},saveOk=true;
 try{S=Object.assign(S,JSON.parse(localStorage.getItem(KEY)||'{}'))}catch(e){saveOk=false}
-let tab='início',pending=[],pdfData=null,msg='',who=-1,saldo=null,pbank,edit=null,tedit=null,flt='todas',pop=true;
+let tab='início',pending=[],pdfData=null,msg='',who=-1,just='',saldo=null,pbank,edit=null,tedit=null,flt='todas',pop=true;
 const CFG={apiKey:"AIzaSyAdbke63jbHLMGU7LyZoF1Dup5-Q_QwAXk",authDomain:"thalita-finance.firebaseapp.com",projectId:"thalita-finance",storageBucket:"thalita-finance.firebasestorage.app",messagingSenderId:"289201360939",appId:"1:289201360939:web:e6fc105860c43670bc9a6e"}; // configuração do Firebase
 let user=null,ref=null,apelido='',guest=false;
 try{guest=!!localStorage.getItem(KEY+'-guest')}catch(e){}
@@ -162,7 +185,7 @@ const del=(k,i)=>`<button data-del="${k}:${i}" aria-label="apagar">${icon('x')}<
 
 const body=`<ellipse cx="103" cy="158" rx="78" ry="9" fill="url(#sd)"/><path d="M36 82C22 90 8 80 14 69C20 59 34 68 27 76C20 83 11 74 16 66C19 62 23 63 24 66" fill="none" stroke-linecap="round" stroke="#dd8fa0" stroke-width="3.6"/><path d="M48 122L53 147Q55 155 65 154Q74 153 75 144L76 134ZM146 128L148 147Q150 155 159 153Q168 151 168 142L170 120Z" fill="#d88799"/><path d="M140 58Q146 30 171 27Q178 29 178 40Q178 61 166 74Z" fill="url(#pk)"/><path d="M151 56Q156 40 170 36Q172 52 163 66Z" fill="#b8647a"/><path d="M84 140L87 157Q89 165 98 165Q108 165 109 156L112 140Z" fill="#d88799"/><path d="M30 96C30 58 62 35 104 35C150 35 183 68 183 103C183 135 154 152 108 152C62 152 30 132 30 96Z" fill="url(#pk)"/><ellipse cx="72" cy="66" rx="34" ry="21" fill="url(#hi)" transform="rotate(-25 72 66)"/><path d="M76 47Q96 40 119 49" fill="none" stroke-linecap="round" stroke="#7d2e4a" stroke-width="7"/><path d="M92 86C85 72 85 59 92 52Q97 47 106 52C117 58 126 66 131 76C124 86 104 92 92 86Z" fill="url(#er)"/><path d="M99 79C93 70 93 62 97 58Q99 56 103 58C110 62 115 66 119 72C114 78 106 81 99 79Z" fill="url(#ei)"/><ellipse cx="106" cy="116" rx="14" ry="10" fill="url(#bl)"/><ellipse cx="174" cy="103" rx="8" ry="10" fill="url(#bl)"/><path d="M114 98Q122 108 131 97M160 86Q166 94 173 85" fill="none" stroke-linecap="round" stroke="#5a1f35" stroke-width="3"/><ellipse cx="146" cy="115" rx="22" ry="18" fill="#d98a9c" transform="rotate(-12 146 115)"/><ellipse cx="150" cy="113" rx="21" ry="17" fill="url(#pk)" transform="rotate(-12 150 113)"/><ellipse cx="147" cy="106" rx="11" ry="6" fill="url(#hi)"/><path d="M142 111L143 119M158 108L159 116" fill="none" stroke-linecap="round" stroke="#8d3551" stroke-width="5"/>`;
 const line=(d,c,w)=>`<path d="${d}" fill="none" stroke="${c}" stroke-width="${w}" stroke-linecap="round"/>`;
-const cloth=(c,x)=>`<g clip-path="url(#bc)"><path d="M20 100Q60 140 120 134Q160 132 195 116V170H20Z" fill="${c}"/>${x}</g>`;
+const cloth=(c,x)=>`<g clip-path="url(#bc)"><g clip-path="url(#corte)"><path d="M0 0H200V175H0Z" fill="${c}"/>${x}</g></g>`;
 const dots=(pts,r,c)=>pts.split(' ').map(q=>{const[x,y]=q.split(',');return `<circle cx="${x}" cy="${y}" r="${r}" fill="${c}"/>`}).join('');
 const hat=(d,c,x='')=>`<path d="${d}" fill="${c}" stroke="#8d355155" stroke-linejoin="round"/>${x}`;
 const WEAR={
@@ -205,6 +228,16 @@ const CAPE=P2('M40 88Q10 108 3 160Q18 150 30 164Q45 151 60 166Q76 153 94 163L108
 WEAR.b[1].capa=line('M32 100Q62 136 122 138Q158 135 181 116','#a82d42',7)+dots('122,138',8,'#f4c95d');
 WEAR.b[1].tutu=P2('M34 122Q100 156 180 121L187 141L174 139L171 155L156 147L147 164L133 153L120 168L107 156L93 167L80 153L66 163L57 148L43 154L40 140L27 139Z','#f6b8c6dd')+line('M34 122Q100 156 180 121','#d9667f',5);
 WEAR.c[1].cartola=`<g transform="rotate(12 142 46)">${WEAR.c[1].cartola}</g>`;
+// peças de pescoço seguem a mesma curva e não passam do corpo
+const NECK='M30 104Q66 140 122 137Q162 135 186 108',fit=x=>`<g clip-path="url(#bc)">${x}</g>`;
+WEAR.b[1].cachecol=fit(line(NECK,'#c4506b',12)+line('M112 137L107 158','#c4506b',12));
+WEAR.b[1]['pérolas']=fit(['#b4526f88','#fffaf3'].map((c,i)=>line(NECK,c,i?7:9).replace('/>',' stroke-dasharray="0 10"/>')).join(''));
+WEAR.b[1].marinheiro=cloth('#fffaf3',stripes('#3f5a85')+line('M20 101Q60 141 120 135Q160 133 195 117','#3f5a85',7));
+WEAR.b[1].medalha=line('M98 130L113 143L129 131','#3f5a85',5)+dots('113,143',9,'#f4c95d');
+WEAR.b[1].capa=fit(line(NECK,'#a82d42',8))+dots('122,137',7,'#f4c95d');
+WEAR.c[1].fones=line('M113 66C104 16 170 10 171 58','#6f213d',6)+dots('113,68 170,59',10,'#d9667f');
+WEAR.c[1].cartola=WEAR.c[1].cartola.replace(/^<g[^>]*>|<\/g>$/g,'');
+for(const n of ['festa','coroa','natal','boina','tiara','palha','coelho','cartola'])WEAR.c[1][n]=`<g transform="translate(-3 3) rotate(17 142 46)">${WEAR.c[1][n]}</g>`;
 const VB={c:'95 -6 95 84',r:'98 66 96 62',b:'4 52 192 122'};
 const hanger='<svg class="cabide" viewBox="0 0 60 24" aria-hidden="true"><path d="M30 10V7q7-1 4-5t-7 0M30 10L6 22H54Z" fill="none" stroke="#b8893a" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/></svg>';
 const wear=(l={})=>Object.keys(WEAR).map(k=>WEAR[k][1][l[k]]||'').join('');
@@ -225,15 +258,16 @@ function chart(){
  const max=Math.max(1,...d.map(x=>x[1])),pts=d.map((x,i)=>`${15+i*45},${100-x[1]/max*85}`);
  return `<svg class="chart" viewBox="0 0 300 122" role="img" aria-label="gastos dos últimos 7 dias"><path d="M15 100L${pts.join(' L')} L285 100z" fill="url(#gl)" opacity=".25"/><polyline points="${pts.join(' ')}" fill="none" stroke="#b4526f" stroke-width="3" stroke-linejoin="round"/>${d.map((x,i)=>`<g data-day="${iso(x[0])}" role="button" aria-label="${br(iso(x[0]))}"><rect x="${i*45-7}" width="44" height="122" fill="transparent"/><circle cx="${15+i*45}" cy="${100-x[1]/max*85}" r="5" fill="url(#gl)"/><text x="${15+i*45}" y="119">${x[0].toLocaleDateString('pt-BR',{weekday:'short'}).replace('.','')}</text></g>`).join('')}</svg>`}
 function calendar(){
- const n=new Date(),y=n.getFullYear(),m=n.getMonth(),has=new Set(S.tx.map(t=>t.date)),rem=S.rem||[];
+ const t0=new Date(),n=new Date(t0.getFullYear(),t0.getMonth()+calOff,1),y=n.getFullYear(),m=n.getMonth(),has=new Set(S.tx.map(t=>t.date)),rem=S.rem||[];
  S.subs.forEach(x=>x.day&&has.add(iso(inMonth(y,m,x.day))));rem.forEach(x=>has.add(x.date));
  let o=['D','S','T','Q','Q','S','S'].map(x=>`<b>${x}</b>`).join('')+'<span></span>'.repeat(new Date(y,m,1).getDay());
- for(let d=1;d<=new Date(y,m+1,0).getDate();d++)o+=`<button data-day="${iso(new Date(y,m,d))}" class="${d==n.getDate()?'now':has.has(iso(new Date(y,m,d)))?'has':''}">${d}</button>`;
- return card(n.toLocaleDateString('pt-BR',{month:'long',year:'numeric'}),`<div class="cal">${o}</div>`+rem.map((r,i)=>`<div class="item"><div class="grow">${esc(r.title)}<br><small>${br(r.date)}</small><br>${gcal(r.title,r.date)}</div>${del('rem',i)}</div>`).join('')+`<form id="rem" class="row" style="margin-top:12px"><input name="title" placeholder="lembrete" required><input name="date" type="date" value="${today()}" required><button>adicionar lembrete</button></form>`)}
+ for(let d=1;d<=new Date(y,m+1,0).getDate();d++)o+=`<button data-day="${iso(new Date(y,m,d))}" class="${iso(new Date(y,m,d))==today()?'now':has.has(iso(new Date(y,m,d)))?'has':''}">${d}</button>`;
+ return card(n.toLocaleDateString('pt-BR',{month:'long',year:'numeric'}),`<div class="calnav"><button type="button" data-cal="-1" aria-label="mês anterior">‹</button><button type="button" data-cal="0">hoje</button><button type="button" data-cal="1" aria-label="próximo mês">›</button></div><div class="cal">${o}</div>`+rem.map((r,i)=>`<div class="item"><div class="grow">${esc(r.title)}<br><small>${br(r.date)}</small><br>${gcal(r.title,r.date)}</div>${del('rem',i)}</div>`).join('')+`<form id="rem" class="row" style="margin-top:12px"><input name="title" placeholder="lembrete" required><input name="date" type="date" value="${today()}" required><button>adicionar lembrete</button></form>`)}
 const TYPES={'música':'<circle class="c" cx="16" cy="16" r="13"/><path class="d" d="M12 9l12 7-12 7z"/>','streaming':'<rect x="3" y="6" width="26" height="18" rx="5"/><path class="c" d="M13 11l8 4-8 4z"/><path class="n2" d="M10 28h12"/>','jogos':'<rect x="3" y="9" width="26" height="15" rx="7"/><path class="n" d="M9 16h6M12 13v6"/><circle class="c" cx="22" cy="16" r="2.5"/>','apps e nuvem':'<path d="M9 25a7 7 0 0 1 0-13 8 8 0 0 1 15 2 6 6 0 0 1-1 11z"/>','saúde':'<path d="M16 28C2 19 2 7 10 7q4 0 6 4 2-4 6-4c8 0 8 12-6 21z"/><path class="n" d="M11 16h10M16 11v10"/>','estudo':'<path d="M3 11l13-6 13 6-13 6z"/><path class="c" d="M8 15v8q8 6 16 0v-8l-8 4z"/>','casa':'<path d="M4 15L16 4l12 11v13H4z"/><rect class="c" x="12" y="18" width="8" height="10"/>','outros':P.Outros};
 for(const k in TYPES)P['t-'+k]=TYPES[k];
 P.assinaturas=P.Assinaturas;
 const awn=t=>`<header class="awning">${bow}${sky()}<div class="paper"><div class="label"><h1>${t}</h1></div></div></header>`;
+let calOff=0;
 const iso=d=>d.toLocaleDateString('sv'),br=d=>d.split('-').reverse().join('/');
 const inMonth=(y,m,d)=>new Date(y,m,Math.min(d,new Date(y,m+1,0).getDate()));
 const next=day=>{const n=new Date();let d=inMonth(n.getFullYear(),n.getMonth(),day);if(iso(d)<today())d=inMonth(n.getFullYear(),n.getMonth()+1,day);return iso(d)};
@@ -269,8 +303,8 @@ cofrinhos(){return awn('cofrinhos')+`<form id="jar" class="row card"><input name
  <p class="row" style="justify-content:center"><button data-break="${i}">quebrar o porquinho</button>${del('jars',i)}</p></div>`}).join('')||'<small>Crie seu primeiro porquinho.</small>'}`},
 visual(){const j=S.jars[who],l=j?j.look||{}:myLook();
  return awn('vestiário')+`<div class="chips"><button data-who="-1" class="${j?'':'on'}">entrada e conta</button>${S.jars.map((x,i)=>`<button data-who="${i}" class="${who==i?'on':''}">${esc(x.name)}</button>`).join('')}</div>
- <div class="closet"><div class="mirror"><div class="stage">${pig(0,l)}</div></div>`
- +Object.entries(WEAR).reverse().map(([k,[t,o]])=>`<section><h2>${t}</h2><div class="rail">${Object.keys(o).map(n=>{const on=l[k]==n;return `<button class="${on?'on':''}" data-wear="${k}:${on?'':n}" aria-pressed="${on}" aria-label="${on?'tirar':'vestir'} ${n}">${hanger}<svg class="peca" viewBox="${({'laço':'78 30 68 46','flor':'76 20 64 54'})[n]||VB[k]}">${n=='capa'?CAPE:''}${o[n]}</svg><span>${n}</span>${on?'<i>✕</i>':''}</button>`}).join('')}</div></section>`).join('')+'</div>'},
+ <div class="closet"><div class="mirror"><div class="stage">${pig(0,l)}</div>${just?'<b class="spark">✦</b>'.repeat(9):''}</div>`
+ +Object.entries(WEAR).reverse().map(([k,[t,o]])=>`<section><h2>${t}</h2><div class="rail">${Object.keys(o).map(n=>{const on=l[k]==n;return `<button class="${on?'on':''}${just==k+':'+n?' just':''}" data-wear="${k}:${on?'':n}" aria-pressed="${on}" aria-label="${on?'tirar':'vestir'} ${n}">${hanger}<svg class="peca" viewBox="${({'laço':'78 30 68 46','flor':'76 20 64 54'})[n]||VB[k]}">${n=='capa'?CAPE:''}${o[n]}</svg><span>${n}</span>${on?'<i>✕</i>':''}</button>`}).join('')}</div></section>`).join('')+'</div>'},
 plano(){return awn('agenda')+card('meu mês',`<form id="plan" class="row"><label>salário <input name="salary" inputmode="decimal" value="${S.salary||''}" placeholder="0,00"></label><label>dízimo % <input name="tithe" inputmode="decimal" value="${S.tithe}"></label><button class="main">salvar</button></form><p>Dízimo deste mês: <b id="diz" style="font-size:22px">${money(S.salary*S.tithe/100)}</b></p>`)
  +card('para pagar e comprar',`<form id="todo" class="row"><input name="text" placeholder="o que falta?" aria-label="item" value="${esc(S.todo?.[tedit]?.text||'')}" required><button class="main">${tedit!=null?'salvar item':'adicionar'}</button></form>${(S.todo||[]).map((t,i)=>`<div class="item"><input type="checkbox" data-todo="${i}" aria-label="feito" ${t.done?'checked':''}><span class="grow ${t.done?'done':''}">${esc(t.text)}</span><button data-tedit="${i}">editar</button>${del('todo',i)}</div>`).join('')}`)
  +card('bancos',`<p>Escolha um banco para somar um valor ou corrigir o saldo, ou crie um novo.</p>${bankForm()}${Object.keys(S.banks).map(b=>`<div class="item"><span class="grow">${esc(b)}</span><b>${money(bal(b))}</b><button data-delbank="${esc(b)}">apagar</button></div>`).join('')}`)
@@ -343,9 +377,10 @@ document.addEventListener('click',e=>{
  if(b.id=='wipe'){if(!d.sure){d.sure=1;return b.textContent='tem certeza? toque de novo'}for(const k in S.banks)S.banks[k]=bal(k);S.tx=[];pending=[];save();render()}
  if(d.tedit){tedit=+d.tedit;render();$('#todo input').focus()}
  if(d.delbank){if(!d.sure){d.sure=1;return b.textContent='tem certeza?'}delete S.banks[d.delbank];pending=[];saldo=null;pbank=undefined;save();render()}
+ if(d.cal){calOff=+d.cal?calOff+Number(d.cal):0;render()}
  if(d.day){sheet={day:d.day};render()}
  if(d.who){who=+d.who;render()}
- if(d.wear){const[k,n]=d.wear.split(':'),j=S.jars[who],l={...(j?j.look:myLook()),[k]:n};if(j)j.look=l;else S.look=l;save();render()}
+ if(d.wear){const[k,n]=d.wear.split(':'),j=S.jars[who],l={...(j?j.look:myLook()),[k]:n};if(j)j.look=l;else S.look=l;just=n?k+':'+n:'';save();render();just=''}
  if(d.del){who=-1;edit=null;tedit=null;if(!b.dataset.sure){b.dataset.sure=1;b.textContent='apagar?';return}const[k,i]=d.del.split(':');S[k].splice(i,1);save();render()}
  if(d.break){const j=S.jars[d.break];if(!j.saved)return b.textContent='o porquinho está vazio';
   if(!d.sure){d.sure=1;return b.textContent=`quebrar e tirar ${money(j.saved)}?`}
