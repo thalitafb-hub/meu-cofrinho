@@ -1,1 +1,1 @@
-{"name": "Thalita's Finance", "short_name": "Thalita's Finance", "start_url": "./", "display": "standalone", "background_color": "#fbf4ec", "theme_color": "#fbf4ec", "icons": [{"src": "icone.png?v=2", "sizes": "512x512", "type": "image/png"}]}
+{"name": "Meu Cofrinho", "short_name": "Meu Cofrinho", "start_url": "./", "display": "standalone", "background_color": "#fbf4ec", "theme_color": "#fbf4ec", "icons": [{"src": "icone.png?v=3", "sizes": "512x512", "type": "image/png"}]}
