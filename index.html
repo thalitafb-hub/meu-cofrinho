@@ -175,6 +175,9 @@ nav{left:0;right:0;bottom:0;max-width:none;margin:0;border-radius:24px 24px 0 0;
 body{padding-bottom:calc(92px + env(safe-area-inset-bottom))}
 .fab{bottom:calc(86px + env(safe-area-inset-bottom))}
 }
+#entrada{position:fixed;inset:0;z-index:100;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;background:var(--bg);color:var(--ink);transition:opacity .4s}
+#entrada .stage{width:260px}#entrada p{font-style:italic;margin:0}#entrada.sai{opacity:0;pointer-events:none}
+button.catb{display:flex;width:100%;text-align:left;background:none;border-width:0 0 1px;border-radius:0;box-shadow:none;padding:10px 0}
 </style></head><body><main>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><radialGradient id="so" cx=".35" cy=".3" r=".8"><stop stop-color="#fff6d8"/><stop offset=".55" stop-color="#f8d98c"/><stop offset="1" stop-color="#eab458"/></radialGradient><radialGradient id="hi"><stop stop-color="#fff" stop-opacity="0.95"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient><radialGradient id="sd"><stop stop-color="#b9546f" stop-opacity="0.55"/><stop offset="1" stop-color="#b9546f" stop-opacity="0"/></radialGradient><radialGradient id="bl"><stop stop-color="#e8647f" stop-opacity="0.6"/><stop offset="1" stop-color="#e8647f" stop-opacity="0"/></radialGradient><radialGradient id="wg" cx=".9" cy=".6" r="1"><stop stop-color="#e9dcd8"/><stop offset=".45" stop-color="#fff"/><stop offset="1" stop-color="#f7efec"/></radialGradient><radialGradient id="pk" cx=".36" cy=".28" r=".85"><stop stop-color="#ffe9e9"/><stop offset=".5" stop-color="#f3b9c1"/><stop offset="1" stop-color="#cf7890"/></radialGradient><linearGradient id="gl" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#f6cdd3"/><stop offset="1" stop-color="#d98a9c"/></linearGradient><radialGradient id="gb" cx=".35" cy=".3" r=".8"><stop stop-color="#fffdf9"/><stop offset="1" stop-color="#ecd3c4"/></radialGradient><linearGradient id="gp" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fbdde0"/><stop offset="1" stop-color="#dc8ea0"/></linearGradient><linearGradient id="gc" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fffaf0"/><stop offset="1" stop-color="#ecd2ae"/></linearGradient><linearGradient id="gg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#e9b7ae"/><stop offset="1" stop-color="#b86a72"/></linearGradient><linearGradient id="er" gradientUnits="userSpaceOnUse" x1="94" y1="52" x2="118" y2="83"><stop stop-color="#dc8fa0"/><stop offset=".5" stop-color="#e59fad" stop-opacity=".85"/><stop offset="1" stop-color="#eeb0bb" stop-opacity="0"/></linearGradient><linearGradient id="ei" gradientUnits="userSpaceOnUse" x1="97" y1="56" x2="114" y2="78"><stop stop-color="#b8647a"/><stop offset=".55" stop-color="#c4728a" stop-opacity=".8"/><stop offset="1" stop-color="#d98a9c" stop-opacity="0"/></linearGradient><clipPath id="bc"><path d="M30 96C30 58 62 35 104 35C150 35 183 68 183 103C183 135 154 152 108 152C62 152 30 132 30 96Z"/></clipPath><clipPath id="corte"><path d="M20 100Q60 140 120 134Q160 132 195 116V170H20Z"/></clipPath></defs></svg><div class="head"></div><div id="view"></div><nav></nav><div id="sheet"></div>
 </main><script>
@@ -349,7 +352,7 @@ início(){
  <div class="stats">${stat('plano','posso gastar',S.salary?limit-spent:0)}${stat('Outros','gastei no mês',spent)}${stat('extrato','nos bancos',total)}${stat('cofrinhos','nos cofrinhos',saved)}</div>
  ${card('Meus bancos',(Object.keys(S.banks).length?'':'<small>Nenhum banco ainda.</small>')+`<div class="banks">${Object.keys(S.banks).map((b,i)=>`<div>${esc(b)}<b>${money(bal(b))}</b>${Object.keys(S.banks).length>1&&!S.tx.some(t=>t.bank==b)?`<button data-nobank="${i}">remover</button>`:''}</div>`).join('')}</div>`,'<button data-newbank="1">adicionar saldo</button>')}
  ${card('Gastos da semana',chart())}
- ${cats.length?card('Para onde foi',cats.map(([c,v])=>`<div class="item"><span class="tile">${icon(c)}</span><div class="grow">${c}<div class="bar"><i style="width:${v/cats[0][1]*100}%"></i></div></div><span>${money(v)}</span></div>`).join('')):''}
+ ${cats.length?card('Para onde foi',cats.map(([c,v])=>`<button type="button" class="item catb" data-cat="${c}" aria-label="ver gastos de ${c}"><span class="tile">${icon(c)}</span><div class="grow">${c}<div class="bar"><i style="width:${v/cats[0][1]*100}%"></i></div></div><span>${money(v)} ›</span></button>`).join('')+'<small>Toque numa categoria para ver cada gasto.</small>'):''}
  ${calendar()}
  ${S.subs.length?card('Contas do mês',S.subs.map(s=>`<div class="item"><span class="tile">${icon('t-'+(s.type||'outros'))}</span><span class="grow">${esc(s.name)}<br><small>${s.day?'renova em '+br(next(s.day)):'sem dia definido'}</small></span><span>${money(s.value)}</span></div>`).join('')):''}
  ${card('Movimentações',S.tx.map((t,i)=>[t,i]).sort((a,b)=>b[0].date.localeCompare(a[0].date)).slice(0,60).map(([t,i])=>`<div class="item"><span class="tile">${icon(t.in?'in':t.cat)}</span><div class="grow">${esc(t.desc)}<br><small>${t.date.split('-').reverse().join('/')}, ${esc(t.bank)}</small></div><span class="${t.in?'in':''}">${money(t.value)}<br><small>${t.in?'entrou':'saiu'}</small></span>${del('tx',i)}</div>`).join('')||'<small>Toque no lápis para anotar.</small>')}`},
@@ -376,6 +379,8 @@ extrato(){return awn('extrato')+`<div class="card"><p>Escolha o PDF do extrato. 
  ${pending.map((t,i)=>`<div class="item"><input type="checkbox" data-p="${i}" ${t.ok?'checked':''}><span>${esc(t.desc)}<br><small>${t.date.split('-').reverse().join('/')}, ${t.cat}</small></span><button data-flip="${i}">${t.in?'entrada':'saída'}</button><span>${money(t.value)}</span></div>`).join('')}
  ${pending.length||saldo!=null?`<div class="card"><label>saldo atual da conta <input id="saldo" inputmode="decimal" value="${saldo!=null?saldo.toFixed(2).replace('.',','):''}" placeholder="digite o saldo do banco"></label><p><small>${saldo!=null?'Lido do PDF. Confira antes de confirmar.':'Não achei o saldo no PDF. Você pode digitar.'}</small></p><button id="ok" class="main">confirmar</button></div>`:''}`}
 };
+const catSheet=c=>{const m=today().slice(0,7),t=S.tx.filter(x=>!x.in&&x.cat==c&&x.date.startsWith(m)).sort((a,b)=>b.date.localeCompare(a.date));
+ return `<form class="card" onsubmit="return false"><div class="title"><h2>${c}</h2><button type="button" id="close">fechar</button></div><p><b style="font-size:24px">${money(sum(t,x=>x.value))}</b><br><small>este mês, em ${t.length} ${t.length==1?'gasto':'gastos'}</small></p>${t.map(x=>`<div class="item"><span class="grow">${esc(x.desc)}<br><small>${br(x.date)}, ${esc(x.bank)}</small></span><span>${money(x.value)}</span></div>`).join('')}</form>`};
 const daySheet=day=>{const t=S.tx.filter(x=>x.date==day),tot=v=>money(sum(t.filter(x=>x.in==v),x=>x.value));
  const extra=[...(S.rem||[]).filter(r=>r.date==day).map(r=>'lembrete: '+r.title),...S.subs.filter(x=>x.day&&iso(inMonth(+day.slice(0,4),day.slice(5,7)-1,x.day))==day).map(x=>'renovação: '+x.name)];
  return `<form class="card" onsubmit="return false"><div class="title"><h2>${br(day)}</h2><button type="button" id="close">fechar</button></div><div class="two"><p>entrou<br><b class="in" style="font-size:22px">${tot(true)}</b></p><p>saiu<br><b style="font-size:22px">${tot(false)}</b></p></div>${t.map(x=>`<div class="item"><span class="tile">${icon(x.in?'in':x.cat)}</span><span class="grow">${esc(x.desc)}<br><small>${esc(x.bank)}</small></span><span class="${x.in?'in':''}">${x.in?'+':'−'} ${money(x.value)}</span></div>`).join('')||'<small>Sem movimentações neste dia.</small>'}${extra.map(x=>`<p>${esc(x)}</p>`).join('')}</form>`};
@@ -404,7 +409,7 @@ function render(){
  $('nav').innerHTML=Object.keys(pages).map(p=>`<button class="${p==tab?'on'+(pop?' pop':''):''}" data-tab="${p}">${icon(p)}${({conta:'perfil',plano:'agenda',visual:'vestiário'})[p]||p}</button>`).join('');
  view.classList.toggle('enter',pop);pop=false;view.dataset.tab=$('.head').dataset.tab=tab;
  view.innerHTML=(saveOk?'':'<p>Este navegador não está deixando salvar. Abra o link fora do Notion.</p>')+pages[tab]()+(tab=='início'?`<button class="main fab" id="new" aria-label="anotar">${icon('+')}</button>`:'');
- $('#sheet').innerHTML=sheet.day?daySheet(sheet.day):sheet=='bank'?bankForm(true):sheet?`<form id="add" class="row card"><h2>anotar</h2><button type="button" id="close" aria-label="fechar" style="margin-left:auto">${icon('x')}</button><span style="flex-basis:100%"></span>
+ $('#sheet').innerHTML=sheet.cat?catSheet(sheet.cat):sheet.day?daySheet(sheet.day):sheet=='bank'?bankForm(true):sheet?`<form id="add" class="row card"><h2>anotar</h2><button type="button" id="close" aria-label="fechar" style="margin-left:auto">${icon('x')}</button><span style="flex-basis:100%"></span>
  <select name="type"><option value="out">saída</option><option value="in">entrada</option></select><input name="value" inputmode="decimal" placeholder="valor" required><input name="desc" placeholder="o que foi?" required>
  <select name="bank">${opts(Object.keys(S.banks))}</select><select name="cat">${opts(CATS,'Outros')}</select><input name="date" type="date" value="${today()}" required><button class="main">salvar</button></form>`:'';
 }
@@ -450,6 +455,7 @@ document.addEventListener('click',e=>{
  if(b.id=='wipe'){if(!d.sure){d.sure=1;return b.textContent='tem certeza? toque de novo'}for(const k in S.banks)S.banks[k]=bal(k);S.tx=[];pending=[];save();render()}
  if(d.tedit){tedit=+d.tedit;render();$('#todo input').focus()}
  if(d.delbank){if(!d.sure){d.sure=1;return b.textContent='tem certeza?'}delete S.banks[d.delbank];pending=[];saldo=null;pbank=undefined;save();render()}
+ if(d.cat){sheet={cat:d.cat};render()}
  if(d.cal){calOff=+d.cal?calOff+Number(d.cal):0;render()}
  if(d.day){sheet={day:d.day};render()}
  if(d.who){who=+d.who;render()}
@@ -532,4 +538,9 @@ if(CFG&&typeof firebase=='undefined'){
   },()=>{view.textContent='Não consegui abrir seus dados. Confira as regras do Firestore.'});
  });
 }else render();
+// tela de entrada: só quando o app é aberto (voltar do segundo plano não recarrega)
+{const sp=document.createElement('div');sp.id='entrada';sp.setAttribute('role','status');sp.setAttribute('aria-label','carregando');
+sp.innerHTML=`<div class="stage wiggle">${pig(0,myLook())}</div>`;
+document.body.append(sp);const st=sp.firstElementChild;coins(st,7);setTimeout(()=>coins(st,7),1100);
+setTimeout(()=>{sp.classList.add('sai');setTimeout(()=>sp.remove(),450)},2500)}
 </script></body></html>
