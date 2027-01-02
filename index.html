@@ -371,6 +371,9 @@ início(){
  const limit=S.salary-sum(S.subs,perMonth)-S.salary*S.tithe/100-sum(S.jars,j=>j.month);
  const out=S.tx.filter(t=>!t.in&&t.date.startsWith(m));
  const spent=sum(out.filter(t=>!['Assinaturas','Dízimo'].includes(t.cat)),t=>t.value);
+ // o cartão "gastei" acompanha o mês aberto no calendário
+ const seen=new Date(new Date().getFullYear(),new Date().getMonth()+calOff,1),seenKey=iso(seen).slice(0,7);
+ const seenSpent=sum(S.tx.filter(t=>!t.in&&t.date.startsWith(seenKey)&&!['Assinaturas','Dízimo'].includes(t.cat)),t=>t.value);
  const cats=CATS.map(c=>[c,sum(out.filter(t=>t.cat==c),t=>t.value)]).filter(x=>x[1]).sort((a,b)=>b[1]-a[1]);
  const hr=new Date().getHours();
  const stat=(i,l,v)=>`<div>${icon(i)}<small>${l}</small><b>${money(v)}</b></div>`;
@@ -378,7 +381,7 @@ início(){
  return `<header class="awning">${bow}${sky()}<div class="paper"><div class="label"><small>${new Date().toLocaleDateString('pt-BR',{weekday:'long',day:'numeric',month:'long'})}</small><h1>${hr<5?'boa noite':hr<12?'bom dia':hr<18?'boa tarde':'boa noite'}${S.name?`, <em>${esc(S.name)}</em>`:''}</h1></div></div></header>
  <div class="card hero"><small>saldo livre</small><div class="big">${money(total-saved)}</div></div>
  <div class="card note"><i class="dots"></i><h2>resumo do mês</h2><p>${resumo}</p><div class="row"><button data-add="1">anotar gasto</button><button data-tab="cofrinhos">guardar dinheiro</button><button data-tab="extrato">ler extrato</button></div></div>
- <div class="stats">${stat('plano','posso gastar',S.salary?limit-spent:0)}${stat('Outros','gastei no mês',spent)}${stat('extrato','nos bancos',total)}${stat('cofrinhos','nos cofrinhos',saved)}</div>
+ <div class="stats">${stat('plano','posso gastar',S.salary?limit-spent:0)}${stat('Outros',calOff?'gastei em '+seen.toLocaleDateString('pt-BR',seen.getFullYear()==new Date().getFullYear()?{month:'long'}:{month:'short',year:'numeric'}):'gastei no mês',seenSpent)}${stat('extrato','nos bancos',total)}${stat('cofrinhos','nos cofrinhos',saved)}</div>
  ${card('Meus bancos',(Object.keys(S.banks).length?'':'<small>Nenhum banco ainda.</small>')+`<div class="banks">${Object.keys(S.banks).map((b,i)=>`<div>${esc(b)}<b>${money(bal(b))}</b>${Object.keys(S.banks).length>1&&!S.tx.some(t=>t.bank==b)?`<button data-nobank="${i}">remover</button>`:''}</div>`).join('')}</div>`,'<button data-newbank="1">adicionar saldo</button>')}
  ${card('Gastos da semana',chart())}
  ${cats.length?card('Para onde foi',cats.map(([c,v])=>`<button type="button" class="item catb" data-cat="${c}" aria-label="ver gastos de ${c}"><span class="tile">${icon(c)}</span><div class="grow">${c}<div class="bar"><i style="width:${v/cats[0][1]*100}%"></i></div></div><span>${money(v)} ›</span></button>`).join('')+'<small>Toque numa categoria para ver cada gasto.</small>'):''}
